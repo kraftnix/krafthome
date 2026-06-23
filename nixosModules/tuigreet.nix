@@ -16,9 +16,12 @@ let
     mkDefault
     mkIf
     mkOption
+    pipe
     recursiveUpdate
     types
     ;
+
+  enabledSessions = filterAttrs (_: s: s.enable) cfg.sessions;
 
   mkScript =
     session: scfg:
@@ -105,7 +108,12 @@ let
 
   sessionDirs =
     sessions:
-    builtins.concatStringsSep ":" (map mkSession (sortSessionList cfg.defaultSession sessions));
+    pipe sessions [
+      (filterAttrs (_: s: s.enable))
+      (sortSessionList cfg.defaultSession)
+      (map mkSession)
+      (builtins.concatStringsSep ":")
+    ];
 in
 {
   options.khome.tuigreet = {
@@ -152,7 +160,7 @@ in
     };
 
     defaultSession = mkOption {
-      default = lib.head (lib.attrNames cfg.sessions);
+      default = lib.head (lib.attrNames enabledSessions);
       description = "default session for tuigreet, selects first alphabetical of defined sessions if not set";
       type = types.str;
     };
