@@ -7,10 +7,11 @@ args@{ self, ... }:
 }:
 let
   inherit (lib)
+    getExe
+    getExe'
     mapAttrs
     mkDefault
     mkIf
-    mkMerge
     mkOption
     types
     ;
@@ -22,6 +23,8 @@ let
   };
 in
 {
+  # TODO(binds): allow command to be a string or list of string
+  #              allows handling niri spawn/spawn-sh better
   imports = [
     (import ./extended.nix args)
     (import ./keybindings.nix args)
@@ -81,15 +84,15 @@ in
     volume = {
       enable = opts.enableTrue "enable volume key settings";
       increment = opts.int 5 "increment/decrement percent";
-      raise = opts.string "--no-startup-id ${pkgs.pulseaudio}/bin/pactl set-sink-volume 0 +${toString cfg.volume.increment}%" "increase volume via volume up key";
-      lower = opts.string "--no-startup-id ${pkgs.pulseaudio}/bin/pactl set-sink-volume 0 -${toString cfg.volume.increment}%" "reduce volume via volume down key";
-      mute = opts.string "--no-startup-id ${pkgs.pulseaudio}/bin/pactl set-sink-mute 0 toggle" "toggle mute";
+      raise = opts.string "--no-startup-id ${getExe' pkgs.pulseaudio "pactl"} set-sink-volume 0 +${toString cfg.volume.increment}%" "increase volume via volume up key";
+      lower = opts.string "--no-startup-id ${getExe' pkgs.pulseaudio "pactl"} set-sink-volume 0 -${toString cfg.volume.increment}%" "reduce volume via volume down key";
+      mute = opts.string "--no-startup-id ${getExe' pkgs.pulseaudio "pactl"} set-sink-mute 0 toggle" "toggle mute";
     };
     media = {
       enable = opts.enableTrue "enable media key settings";
-      nextCommand = opts.string "--no-startup-id ${pkgs.playerctl}/bin/playerctl next" "command to play next song";
-      prevCommand = opts.string "--no-startup-id ${pkgs.playerctl}/bin/playerctl previous" "command to play prev song";
-      pausePlayCommand = opts.string "--no-startup-id ${pkgs.playerctl}/bin/playerctl play-pause" "command to toggle play/pause";
+      nextCommand = opts.string "--no-startup-id ${getExe pkgs.playerctl} next" "command to play next song";
+      prevCommand = opts.string "--no-startup-id ${getExe pkgs.playerctl} previous" "command to play prev song";
+      pausePlayCommand = opts.string "--no-startup-id ${getExe pkgs.playerctl} play-pause" "command to toggle play/pause";
     };
     left = opts.string "h" "left";
     right = opts.string "l" "right";

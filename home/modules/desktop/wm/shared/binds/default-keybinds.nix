@@ -6,7 +6,12 @@
 }:
 let
   cfg = config.khome.desktop.wm;
-  inherit (lib) mkIf;
+  inherit (lib)
+    mkIf
+    mkForce
+    getExe
+    getExe'
+    ;
 in
 {
   khome.desktop.wm.shared.enableBinds = true;
@@ -112,21 +117,39 @@ in
       mod = false;
       mapping = "XF86AudioPlay";
       command = cfg.media.pausePlayCommand;
-      niri.props.hotkey-overlay-title = "Play song/video [media]";
+      niri.output = mkForce (_: {
+        content.spawn = [
+          (getExe pkgs.playerctl)
+          "play-pause"
+        ];
+        props.hotkey-overlay-title = "Play song/video [media]";
+      });
     };
     media_next = mkIf cfg.media.enable {
       exec = true;
       mod = false;
       mapping = "XF86AudioNext";
       command = cfg.media.nextCommand;
-      niri.props.hotkey-overlay-title = "Play next song/video [media]";
+      niri.output = mkForce (_: {
+        content.spawn = [
+          (getExe pkgs.playerctl)
+          "next"
+        ];
+        props.hotkey-overlay-title = "Play next song/video [media]";
+      });
     };
     media_prev = mkIf cfg.media.enable {
       exec = true;
       mod = false;
       mapping = "XF86AudioPrev";
       command = cfg.media.prevCommand;
-      niri.props.hotkey-overlay-title = "Play previous song/video [media]";
+      niri.output = mkForce (_: {
+        content.spawn = [
+          (getExe pkgs.playerctl)
+          "previous"
+        ];
+        props.hotkey-overlay-title = "Play previous song/video [media]";
+      });
     };
 
     ## Volume
@@ -135,21 +158,45 @@ in
       mod = false;
       mapping = "XF86AudioRaiseVolume";
       command = cfg.volume.raise;
-      niri.props.hotkey-overlay-title = "Volume up [volume]";
+      niri.output = mkForce (_: {
+        content.spawn = [
+          (getExe' pkgs.pulseaudio "pactl")
+          "set-sink-volume"
+          "0"
+          "+${toString cfg.volume.increment}%"
+        ];
+        props.hotkey-overlay-title = "Volume up [volume]";
+      });
     };
     volume_down = mkIf cfg.volume.enable {
       exec = true;
       mod = false;
       mapping = "XF86AudioLowerVolume";
       command = cfg.volume.lower;
-      niri.props.hotkey-overlay-title = "Volume down [volume]";
+      niri.output = mkForce (_: {
+        content.spawn = [
+          (getExe' pkgs.pulseaudio "pactl")
+          "set-sink-volume"
+          "0"
+          "-${toString cfg.volume.increment}%"
+        ];
+        props.hotkey-overlay-title = "Volume down [volume]";
+      });
     };
     volume_mute = mkIf cfg.volume.enable {
       exec = true;
       mod = false;
       mapping = "XF86AudioMute";
       command = cfg.volume.mute;
-      niri.props.hotkey-overlay-title = "Toggle Mute [volume]";
+      niri.output = mkForce (_: {
+        content.spawn = [
+          (getExe' pkgs.pulseaudio "pactl")
+          "set-sink-mute"
+          "0"
+          "toggle"
+        ];
+        props.hotkey-overlay-title = "Toggle Mute [volume]";
+      });
     };
   };
 }
