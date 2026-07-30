@@ -31,7 +31,7 @@
     enableStarship = true;
     enableAtuin = true;
     plugins = [
-      pkgs.nushellPlugins.polars
+      # pkgs.nushellPlugins.polars # https://github.com/NixOS/nixpkgs/pull/546343
       pkgs.nushellPlugins.net
       pkgs.nushellPlugins.query
       pkgs.nushellPlugins.gstat

@@ -171,7 +171,7 @@ in
     plugins = mkOption {
       description = "List of plugins to source and link into ~/.config/nushell/plugins";
       default = with pkgs.nushellPlugins; [
-        polars
+        # polars # https://github.com/NixOS/nixpkgs/pull/546343
         # net
         query
         gstat
