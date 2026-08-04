@@ -31,7 +31,8 @@
         # args.whitelist = [ "/homeless-shelter/xdg/documents/MyKeypass" ];
         # args.noblacklist = [ "$\{HOME}/.local/share/keepass" ];
         args.enableNotifications = true;
-        args.profile.whitelist = [ "\${HOME}/xdg/documents/MyKeypass" ];
+        args.profile.useAtEnd = true;
+        args.profile.whitelist = [ "/homeless-shelter/xdg/documents/MyKeypass" ];
         args.profile.noblacklist = [ "\${HOME}/.local/share/keepass" ];
       };
       services.yubikey-touch-detector.enable = true;

@@ -98,10 +98,15 @@ in
       };
       # nested profile use so we can extend a custom made profile file
       use = mkOption {
-        type = types.nullOr types.path;
-        default = null;
         description = "Profile to use";
+        default = null;
+        type = types.nullOr types.path;
         example = lib.literalExpression ''"''${pkgs.firejail}/etc/firejail/firefox.profile"'';
+      };
+      useAtEnd = mkOption {
+        description = "Include used profile at end of content snippet when enabled (otherwise at beginning)";
+        default = true;
+        type = types.bool;
       };
     }
     // (mapAttrs mkListOption options);
@@ -116,7 +121,11 @@ in
     (mapAttrsToList (opt: _: map (v: "${opt} ${v}") config.profile.${opt}))
     flatten
     (
-      opts: (optional (config.profile.use != null && opts != [ ]) "include ${config.profile.use}") ++ opts
+      opts:
+      let
+        include = (optional (config.profile.use != null && opts != [ ]) "include ${config.profile.use}");
+      in
+      if config.profile.useAtEnd then opts ++ include else include ++ opts
     )
     (lib.concatStringsSep "\n")
   ];
