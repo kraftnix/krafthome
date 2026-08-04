@@ -16,14 +16,19 @@ let
       executableName ? name,
       packageName ? executableName,
       executable ? "${getBin pkgs.${packageName}}/bin/${executableName}",
-      profile ? "${pkgs.firejail}/etc/firejail/${executableName}.profile",
+      profile ? { },
+      profileUpstream ? "${pkgs.firejail}/etc/firejail/${executableName}.profile",
       desktop ? "",
       extraArgs ? [ ],
       ...
     }:
     {
-      inherit executable profile extraArgs;
+      inherit executable extraArgs;
       desktop = mkIf (desktop != "") desktop;
+      profile = lib.mkMerge [
+        { use = profileUpstream; }
+        profile
+      ];
     };
 in
 {

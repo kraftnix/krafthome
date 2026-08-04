@@ -1,4 +1,4 @@
-# from nixpkgs
+# originally from nixpkgs but modified
 { lib, ... }:
 let
   inherit (lib)
@@ -20,12 +20,12 @@ in
       description = ".desktop file to modify. Only necessary if it uses the absolute path to the executable.";
       example = literalExpression ''"''${pkgs.firefox}/share/applications/firefox.desktop"'';
     };
-    profile = mkOption {
-      type = types.nullOr types.path;
-      default = null;
-      description = "Profile to use";
-      example = literalExpression ''"''${pkgs.firejail}/etc/firejail/firefox.profile"'';
-    };
+    # profile = mkOption {
+    #   type = types.nullOr types.path;
+    #   default = null;
+    #   description = "Profile to use";
+    #   example = literalExpression ''"''${pkgs.firejail}/etc/firejail/firefox.profile"'';
+    # };
     extraArgs = mkOption {
       type = types.listOf types.str;
       default = [ ];

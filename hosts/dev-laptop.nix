@@ -27,9 +27,12 @@
       imports = [ hmProfiles.neovim ];
       khome.misc.keepass.firejail = {
         enable = true;
+        # args.enableNotifications = true;
+        # args.whitelist = [ "/homeless-shelter/xdg/documents/MyKeypass" ];
+        # args.noblacklist = [ "$\{HOME}/.local/share/keepass" ];
         args.enableNotifications = true;
-        args.whitelist = [ "$\{HOME}/xdg/documents/MyKeypass" ];
-        args.noblacklist = [ "$\{HOME}/.local/share/keepass" ];
+        args.profile.whitelist = [ "\${HOME}/xdg/documents/MyKeypass" ];
+        args.profile.noblacklist = [ "\${HOME}/.local/share/keepass" ];
       };
       services.yubikey-touch-detector.enable = true;
       programs.wl-ocr.enable = true;

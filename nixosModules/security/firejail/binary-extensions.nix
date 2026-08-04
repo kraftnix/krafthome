@@ -38,7 +38,14 @@ let
       opts = value;
       args = lib.escapeShellArgs (
         opts.extraArgs
-        ++ (lib.optional (opts.profile != null) "--profile=${builtins.toString opts.profile}")
+        ++ [
+          "--profile=${
+            if opts.profile.content != "" then
+              pkgs.writeText "${command}-local.profile" opts.profile.content
+            else
+              builtins.toString opts.profile.use
+          }"
+        ]
       );
     in
     pkgs.runCommand "firejail-wrapped-${command}"
@@ -83,6 +90,21 @@ in
       defaultText = lib.literalExpression "wrappedBin config._module.args.name config";
       type = types.package;
     };
+    profile = {
+      content = mkOption {
+        description = "Content of custom profile for application";
+        default = "";
+        type = types.lines;
+      };
+      # nested profile use so we can extend a custom made profile file
+      use = mkOption {
+        type = types.nullOr types.path;
+        default = null;
+        description = "Profile to use";
+        example = lib.literalExpression ''"''${pkgs.firejail}/etc/firejail/firefox.profile"'';
+      };
+    }
+    // (mapAttrs mkListOption options);
   }
   // (mapAttrs mkListOption options);
   config.extraArgs = flatten [
@@ -90,4 +112,12 @@ in
     (optional config.enableNotifications "--dbus-user.talk=org.freedesktop.Notifications")
   ];
   config.binary = wrappedBin config.name config;
+  config.profile.content = lib.pipe options [
+    (mapAttrsToList (opt: _: map (v: "${opt} ${v}") config.profile.${opt}))
+    flatten
+    (
+      opts: (optional (config.profile.use != null && opts != [ ]) "include ${config.profile.use}") ++ opts
+    )
+    (lib.concatStringsSep "\n")
+  ];
 }

@@ -55,7 +55,7 @@ in
             config._module.args.name = mkForce config.name;
             config.enable = mkDefault false;
             config.executable = mkDefault config.executablePath;
-            config.profile = mkDefault "${pkgs.firejail}/etc/firejail/${config.executable}.profile";
+            config.profile.use = mkDefault "${pkgs.firejail}/etc/firejail/${config.executable}.profile";
           }
         ];
       };
