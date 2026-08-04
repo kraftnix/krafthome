@@ -37,7 +37,7 @@ in
       enableYubikey = mkEnableOption "enable yubikey usage firejail";
       args = mkOption {
         default = { };
-        type = with types; attrsOf raw;
+        type = (pkgs.formats.yaml { }).type;
         description = "extra args to add to `provision.security.wrappers.keepassxc.firejail`";
       };
     };
