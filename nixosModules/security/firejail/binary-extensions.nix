@@ -30,6 +30,7 @@ let
     protocol.example = [ "netlink,unix" ];
     ignore.example = [ "private-dev" ];
     blacklist.example = [ "/dev" ];
+    noblacklist.example = [ "\${HOME}/.local/share/myapp" ];
   };
   wrappedBinContents =
     command: value:
