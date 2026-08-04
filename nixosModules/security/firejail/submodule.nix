@@ -111,7 +111,6 @@ in
           types.submoduleWith {
             modules = [
               ./binary-extensions.nix
-              ./binary-wrapper.nix
               { config._module.args.pkgs = pkgs; }
             ];
           }

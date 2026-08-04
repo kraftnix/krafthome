@@ -49,7 +49,6 @@ in
       description = "enable firejail integration";
       type = types.submoduleWith {
         modules = [
-          ./firejail/binary-wrapper.nix
           ./firejail/binary-extensions.nix
           {
             config._module.args.pkgs = pkgs;

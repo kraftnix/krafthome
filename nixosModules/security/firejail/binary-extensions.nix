@@ -69,17 +69,23 @@ let
       '';
 in
 {
+  imports = [ ./binary-wrapper.nix ];
   options = {
     enable = mkEnableOption "enable binary wrapper" // {
       default = true;
+    };
+    name = mkOption {
+      description = "Final binary name";
+      default = config._module.args.name;
+      type = types.str;
     };
     enableNotifications = mkEnableOption ''
       Enables access to dbus for notifications, via:
       `dbus-user.talk org.freedesktop.Notifications`
     '';
     binary = mkOption {
-      default = wrappedBin config._module.args.name config;
       description = "firejail-wrapped binary";
+      defaultText = lib.literalExpression "wrappedBin config._module.args.name config";
       type = types.package;
     };
   }
@@ -88,4 +94,5 @@ in
     (mapAttrsToList (opt: _: map (v: "--${opt}=${v}") config.${opt}) options)
     (optional config.enableNotifications "--dbus-user.talk=org.freedesktop.Notifications")
   ];
+  config.binary = wrappedBin config.name config;
 }
