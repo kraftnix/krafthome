@@ -32,7 +32,7 @@ let
     blacklist.example = [ "/dev" ];
     noblacklist.example = [ "\${HOME}/.local/share/myapp" ];
   };
-  wrappedBinContents =
+  wrappedBin =
     command: value:
     let
       opts = value;
@@ -41,20 +41,6 @@ let
         ++ (lib.optional (opts.profile != null) "--profile=${builtins.toString opts.profile}")
       );
     in
-    ''
-      cat <<_EOF >$out/bin/${command}
-      #! ${pkgs.runtimeShell} -e
-      exec /run/wrappers/bin/firejail ${args} -- ${builtins.toString opts.executable} "\$@"
-      _EOF
-      chmod 0755 $out/bin/${command}
-
-      ${lib.optionalString (opts.desktop != null) ''
-        substitute ${opts.desktop} $out/share/applications/$(basename ${opts.desktop}) \
-          --replace ${opts.executable} $out/bin/${command}
-      ''}
-    '';
-  wrappedBin =
-    command: value:
     pkgs.runCommand "firejail-wrapped-${command}"
       {
         preferLocalBuild = true;
@@ -65,7 +51,16 @@ let
       ''
         mkdir -p $out/bin
         mkdir -p $out/share/applications
-        ${wrappedBinContents command value}
+        cat <<'_EOF' >$out/bin/${command}
+        #! ${pkgs.runtimeShell} -e
+        exec /run/wrappers/bin/firejail ${args} -- ${builtins.toString opts.executable} "\$@"
+        _EOF
+        chmod 0755 $out/bin/${command}
+
+        ${lib.optionalString (opts.desktop != null) ''
+          substitute ${opts.desktop} $out/share/applications/$(basename ${opts.desktop}) \
+            --replace ${opts.executable} $out/bin/${command}
+        ''}
       '';
 in
 {

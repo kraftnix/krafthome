@@ -25,7 +25,12 @@
     { hmProfiles, ... }:
     {
       imports = [ hmProfiles.neovim ];
-      khome.misc.keepass.firejail.enable = true;
+      khome.misc.keepass.firejail = {
+        enable = true;
+        args.enableNotifications = true;
+        args.whitelist = [ "$\{HOME}/xdg/documents/MyKeypass" ];
+        args.noblacklist = [ "$\{HOME}/.local/share/keepass" ];
+      };
       services.yubikey-touch-detector.enable = true;
       programs.wl-ocr.enable = true;
       programs.walker = {
