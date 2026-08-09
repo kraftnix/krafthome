@@ -67,7 +67,7 @@ in
     ca-van-wg-socks5-201.url = "ca-van-wg-socks5-201.relays.mullvad.net";
     de-ber-wg-socks5-001.url = "de-ber-wg-socks5-001.relays.mullvad.net";
     de-fra-wg-socks5-003.url = "de-fra-wg-socks5-003.relays.mullvad.net";
-    de-fra-wg-socks5-009.url = "de-fra-wg-socks5-009.relays.mullvad.net";
+    de-fra-wg-socks5-005.url = "de-fra-wg-socks5-005.relays.mullvad.net";
     fi-hel-wg-socks5-101.url = "fi-hel-wg-socks5-101.relays.mullvad.net";
     fr-par-wg-socks5-003.url = "fr-par-wg-socks5-003.relays.mullvad.net";
     ch-zrh-wg-socks5-005.url = "ch-zrh-wg-socks5-005.relays.mullvad.net";

@@ -44,6 +44,7 @@ in
     stylix.targets.fzf.enable = config.khome.themes.enable;
     programs.fzf = {
       enable = true;
+      historyWidget.command = mkIf config.khome.shell.atuin.enable "";
       defaultCommand = "fd --type f";
       defaultOptions = [
         "--ansi"
