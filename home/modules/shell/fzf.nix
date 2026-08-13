@@ -61,13 +61,13 @@ in
         ]
       );
 
-      historyWidgetOptions = [ "--exact" ];
+      historyWidget.options = [ "--exact" ];
 
-      fileWidgetCommand = "fd --type f";
-      fileWidgetOptions = [ ''--preview='bat {} --theme="base16" --color=always --style="numbers" ' '' ];
+      fileWidget.command = "fd --type f";
+      fileWidget.options = [ ''--preview='bat {} --theme="base16" --color=always --style="numbers" ' '' ];
 
-      changeDirWidgetCommand = "fd --type d .";
-      changeDirWidgetOptions = [ "--preview='lsd {} -l --color=always' " ];
+      changeDirWidget.command = "fd --type d .";
+      changeDirWidget.options = [ "--preview='lsd {} -l --color=always' " ];
     };
   };
 }
