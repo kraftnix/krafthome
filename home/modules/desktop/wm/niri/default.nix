@@ -28,13 +28,13 @@ in
     # NOTE: I hate having to name this as niri-kraft, but it is impossible
     #       to get nix-wrapper-modules to not override the niri systemd service
     #       and doesn't allow me to have niri use ~/.config/niri/config.kdl
-    (self.inputs.wrappers.lib.mkInstallModule {
+    (self.inputs.wrappers.lib.getInstallModule {
       name = "niri-kraft";
       value = self.inputs.wrappers.lib.wrapperModules.niri;
-      loc = [
-        "home"
-        "packages"
-      ];
+      # loc = [
+      #   "home"
+      #   "packages"
+      # ];
     })
   ];
 
@@ -191,7 +191,6 @@ in
     };
     wrappers.niri-kraft = {
       enable = true;
-      v2-settings = true;
       settings = mkMerge [
         {
           debug.deactivate-unfocused-windows = { };
