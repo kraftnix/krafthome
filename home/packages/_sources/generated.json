@@ -43,7 +43,7 @@
     },
     "gvfs.yazi": {
         "cargoLock": null,
-        "date": "2026-03-30",
+        "date": "2026-09-08",
         "extract": null,
         "name": "gvfs.yazi",
         "passthru": null,
@@ -55,12 +55,12 @@
             "name": null,
             "owner": "boydaihungst",
             "repo": "gvfs.yazi",
-            "rev": "3abc0a258f9d7aeaa453a2d0d6e103c5a305953d",
-            "sha256": "sha256-UHneVJ+YXyDuPrZS+PZbs9n9h+VN5M2QG36FdprBkJc=",
+            "rev": "c92953ca74fc8b67830548e3a91d9fda3dc57433",
+            "sha256": "sha256-kg8ds6T3sywoioYq/7X1osmPmTliszG9XaC0vmZsGRM=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "3abc0a258f9d7aeaa453a2d0d6e103c5a305953d"
+        "version": "c92953ca74fc8b67830548e3a91d9fda3dc57433"
     },
     "nu_plugin_dbus": {
         "cargoLock": null,
@@ -127,7 +127,7 @@
     },
     "nu_plugin_file": {
         "cargoLock": null,
-        "date": "2026-05-28",
+        "date": "2026-08-20",
         "extract": null,
         "name": "nu_plugin_file",
         "passthru": null,
@@ -139,16 +139,16 @@
             "name": null,
             "owner": "fdncred",
             "repo": "nu_plugin_file",
-            "rev": "7d874cc9f73f2ef65d2593d79499b749d746d4ea",
-            "sha256": "sha256-t50YvQ/11wai5M36DfomRVTXW7EQ5WDUC8cOlwpEUJM=",
+            "rev": "cc0fde96816fe7a04452edc55bc79d57a8585454",
+            "sha256": "sha256-lqrWNVxbO0cF5DpjZrlSE9Ub0S8fJqPsEEkEke7qn3c=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "7d874cc9f73f2ef65d2593d79499b749d746d4ea"
+        "version": "cc0fde96816fe7a04452edc55bc79d57a8585454"
     },
     "nu_plugin_prometheus": {
         "cargoLock": null,
-        "date": "2026-01-22",
+        "date": "2026-08-17",
         "extract": null,
         "name": "nu_plugin_prometheus",
         "passthru": null,
@@ -160,16 +160,16 @@
             "name": null,
             "owner": "drbrain",
             "repo": "nu_plugin_prometheus",
-            "rev": "f080a87adff5660869e6b3bacb3002bee0003048",
-            "sha256": "sha256-/YeAdIn9RRXUw1Eg/5GXBoh7wmUna9g6qc60RL81FnM=",
+            "rev": "c4a767252f273b1f1c0ad68dd2eb8cb69d8ca4e0",
+            "sha256": "sha256-HTKIKVAbqpbo2Uv5sXf9SHpzyu1+mstBJIPccnmHbYo=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "f080a87adff5660869e6b3bacb3002bee0003048"
+        "version": "c4a767252f273b1f1c0ad68dd2eb8cb69d8ca4e0"
     },
     "nu_plugin_skim": {
         "cargoLock": null,
-        "date": "2026-05-30",
+        "date": "2026-08-17",
         "extract": null,
         "name": "nu_plugin_skim",
         "passthru": null,
@@ -181,16 +181,16 @@
             "name": null,
             "owner": "idanarye",
             "repo": "nu_plugin_skim",
-            "rev": "2fa94a0334fe42bd257546fade9afd8337686c2e",
-            "sha256": "sha256-RbDolD23azEpyfropCB32nqhrLoRXNBNLwgwBKCjmo0=",
+            "rev": "1a1de383c063250fa22d3fe1485b8466652b4cb6",
+            "sha256": "sha256-bZiNUQon4x82XQKINrDYTn6IgEZmLwhhFvmYMTBLOmA=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "2fa94a0334fe42bd257546fade9afd8337686c2e"
+        "version": "1a1de383c063250fa22d3fe1485b8466652b4cb6"
     },
     "officialPluginsSource": {
         "cargoLock": null,
-        "date": "2026-05-31",
+        "date": "2026-09-09",
         "extract": null,
         "name": "officialPluginsSource",
         "passthru": null,
@@ -202,16 +202,16 @@
             "name": null,
             "owner": "yazi-rs",
             "repo": "plugins",
-            "rev": "598cdb671401574ac27aeee257e2f3b0c80610a1",
-            "sha256": "sha256-bqGN6JxbU+/o7TlM/Cm9Qj/s1McA4pB5QWArGZPcme4=",
+            "rev": "58c4f4e2f4835cc9bf6751f39e3f7c574fc7f55a",
+            "sha256": "sha256-kwf9+KXOL5JXGDoEGdtwq+JujP8GVoOwDgz76FBM3xk=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "598cdb671401574ac27aeee257e2f3b0c80610a1"
+        "version": "58c4f4e2f4835cc9bf6751f39e3f7c574fc7f55a"
     },
     "open-with-cmd.yazi": {
         "cargoLock": null,
-        "date": "2026-05-08",
+        "date": "2026-09-05",
         "extract": null,
         "name": "open-with-cmd.yazi",
         "passthru": null,
@@ -223,12 +223,12 @@
             "name": null,
             "owner": "Ape",
             "repo": "open-with-cmd.yazi",
-            "rev": "eba191d9915cdca48333740290bb604400392ef6",
-            "sha256": "sha256-5Etw2bKTfhWHBXkIR6VZsbEbCN079QfIGLnQEYiR7Lw=",
+            "rev": "56705e2d378f8ab6c898981d90bddeb65ed4b748",
+            "sha256": "sha256-VClpoa3T4uVrJzdGlWHpCnaWLY1Kdk5xIIDksibScpM=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "eba191d9915cdca48333740290bb604400392ef6"
+        "version": "56705e2d378f8ab6c898981d90bddeb65ed4b748"
     },
     "searchjump.yazi": {
         "cargoLock": null,
@@ -253,7 +253,7 @@
     },
     "what-size.yazi": {
         "cargoLock": null,
-        "date": "2026-01-05",
+        "date": "2026-09-02",
         "extract": null,
         "name": "what-size.yazi",
         "passthru": null,
@@ -265,12 +265,12 @@
             "name": null,
             "owner": "pirafrank",
             "repo": "what-size.yazi",
-            "rev": "179ebf69c9c3ade40cacc0f25e9557a43427c6ca",
-            "sha256": "sha256-7q/45TopqbojNRvYDmP9+hgSGPmiyLHBcV051qpOB2Y=",
+            "rev": "1cb456f8c428a393a65708b45b8c56404d52f326",
+            "sha256": "sha256-lhanC44L4haM7cgqCOhfxk0Rpi/FueBgIdXDiXuzevc=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "179ebf69c9c3ade40cacc0f25e9557a43427c6ca"
+        "version": "1cb456f8c428a393a65708b45b8c56404d52f326"
     },
     "wl-clipboard.yazi": {
         "cargoLock": null,

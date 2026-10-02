@@ -23,7 +23,7 @@ let
       # nu_plugin_dialog = "sha256-nbSbQ1DEBlT5ZqYgj+1Z4LU4t1833chPWxKMmCe4yAI="; # failed to load manifest
       # nu_plugin_dbus = "sha256-7pD5LA1ytO7VqFnHwgf7vW9eS3olnZBgdsj+rmcHkbU=";
       # nu_plugin_file = "sha256-djqW120VLj7VByLHlQcKBEOmHeD74TNSWfjbeMfWmQg="; # upstream tries to use a binary in build script
-      nu_plugin_prometheus = "sha256-0UPG8I4Iqt/uEbV4DFxYEPk4gEdPAETT8D50kPdMhEw=";
+      nu_plugin_prometheus = "sha256-mJiixcmgiXGuVFzVnKG7Q4+W+Da7baZGk8jk2OjQDks=";
       # nu_plugin_skim = "sha256-HyMDgs41pRSUBg30F3IWU2hWSE8S41aLxWMp06gN0zk="; # now upstream
     };
   getSources = prev: prev.callPackage (import ./_sources/generated.nix) { };

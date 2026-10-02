@@ -509,7 +509,7 @@ in
       };
       wl-clipboard = {
         description = "wl-clipboard.yazi: copy using wl-clipboard";
-        extraPackages = [ pkgs.clipboard-jh ];
+        extraPackages = [ pkgs.wl-clipboard-rs ];
         keymaps.copy.map = {
           desc = "Copy to clipboard";
           run = "plugin wl-clipboard";

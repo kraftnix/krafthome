@@ -22,12 +22,12 @@ let
         libnotify
         slurp
         tesseract5
-        wl-clipboard
+        wl-clipboard-rs
         ;
     in
     pkgs.writeShellScriptBin "wl-ocr" ''
-      ${getExe grim} -g "$(${getExe slurp})" -t ppm - | ${getExe tesseract5} - - | ${wl-clipboard}/bin/wl-copy
-      ${getExe libnotify} "$(${wl-clipboard}/bin/wl-paste)"
+      ${getExe grim} -g "$(${getExe slurp})" -t ppm - | ${getExe tesseract5} - - | ${wl-clipboard-rs}/bin/wl-copy
+      ${getExe libnotify} "$(${wl-clipboard-rs}/bin/wl-paste)"
     '';
 in
 {

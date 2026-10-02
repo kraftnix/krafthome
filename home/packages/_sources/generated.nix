@@ -32,15 +32,15 @@
   };
   "gvfs.yazi" = {
     pname = "gvfs.yazi";
-    version = "3abc0a258f9d7aeaa453a2d0d6e103c5a305953d";
+    version = "c92953ca74fc8b67830548e3a91d9fda3dc57433";
     src = fetchFromGitHub {
       owner = "boydaihungst";
       repo = "gvfs.yazi";
-      rev = "3abc0a258f9d7aeaa453a2d0d6e103c5a305953d";
+      rev = "c92953ca74fc8b67830548e3a91d9fda3dc57433";
       fetchSubmodules = false;
-      sha256 = "sha256-UHneVJ+YXyDuPrZS+PZbs9n9h+VN5M2QG36FdprBkJc=";
+      sha256 = "sha256-kg8ds6T3sywoioYq/7X1osmPmTliszG9XaC0vmZsGRM=";
     };
-    date = "2026-03-30";
+    date = "2026-09-08";
   };
   nu_plugin_dbus = {
     pname = "nu_plugin_dbus";
@@ -80,63 +80,63 @@
   };
   nu_plugin_file = {
     pname = "nu_plugin_file";
-    version = "7d874cc9f73f2ef65d2593d79499b749d746d4ea";
+    version = "cc0fde96816fe7a04452edc55bc79d57a8585454";
     src = fetchFromGitHub {
       owner = "fdncred";
       repo = "nu_plugin_file";
-      rev = "7d874cc9f73f2ef65d2593d79499b749d746d4ea";
+      rev = "cc0fde96816fe7a04452edc55bc79d57a8585454";
       fetchSubmodules = false;
-      sha256 = "sha256-t50YvQ/11wai5M36DfomRVTXW7EQ5WDUC8cOlwpEUJM=";
+      sha256 = "sha256-lqrWNVxbO0cF5DpjZrlSE9Ub0S8fJqPsEEkEke7qn3c=";
     };
-    date = "2026-05-28";
+    date = "2026-08-20";
   };
   nu_plugin_prometheus = {
     pname = "nu_plugin_prometheus";
-    version = "f080a87adff5660869e6b3bacb3002bee0003048";
+    version = "c4a767252f273b1f1c0ad68dd2eb8cb69d8ca4e0";
     src = fetchFromGitHub {
       owner = "drbrain";
       repo = "nu_plugin_prometheus";
-      rev = "f080a87adff5660869e6b3bacb3002bee0003048";
+      rev = "c4a767252f273b1f1c0ad68dd2eb8cb69d8ca4e0";
       fetchSubmodules = false;
-      sha256 = "sha256-/YeAdIn9RRXUw1Eg/5GXBoh7wmUna9g6qc60RL81FnM=";
+      sha256 = "sha256-HTKIKVAbqpbo2Uv5sXf9SHpzyu1+mstBJIPccnmHbYo=";
     };
-    date = "2026-01-22";
+    date = "2026-08-17";
   };
   nu_plugin_skim = {
     pname = "nu_plugin_skim";
-    version = "2fa94a0334fe42bd257546fade9afd8337686c2e";
+    version = "1a1de383c063250fa22d3fe1485b8466652b4cb6";
     src = fetchFromGitHub {
       owner = "idanarye";
       repo = "nu_plugin_skim";
-      rev = "2fa94a0334fe42bd257546fade9afd8337686c2e";
+      rev = "1a1de383c063250fa22d3fe1485b8466652b4cb6";
       fetchSubmodules = false;
-      sha256 = "sha256-RbDolD23azEpyfropCB32nqhrLoRXNBNLwgwBKCjmo0=";
+      sha256 = "sha256-bZiNUQon4x82XQKINrDYTn6IgEZmLwhhFvmYMTBLOmA=";
     };
-    date = "2026-05-30";
+    date = "2026-08-17";
   };
   officialPluginsSource = {
     pname = "officialPluginsSource";
-    version = "598cdb671401574ac27aeee257e2f3b0c80610a1";
+    version = "58c4f4e2f4835cc9bf6751f39e3f7c574fc7f55a";
     src = fetchFromGitHub {
       owner = "yazi-rs";
       repo = "plugins";
-      rev = "598cdb671401574ac27aeee257e2f3b0c80610a1";
+      rev = "58c4f4e2f4835cc9bf6751f39e3f7c574fc7f55a";
       fetchSubmodules = false;
-      sha256 = "sha256-bqGN6JxbU+/o7TlM/Cm9Qj/s1McA4pB5QWArGZPcme4=";
+      sha256 = "sha256-kwf9+KXOL5JXGDoEGdtwq+JujP8GVoOwDgz76FBM3xk=";
     };
-    date = "2026-05-31";
+    date = "2026-09-09";
   };
   "open-with-cmd.yazi" = {
     pname = "open-with-cmd.yazi";
-    version = "eba191d9915cdca48333740290bb604400392ef6";
+    version = "56705e2d378f8ab6c898981d90bddeb65ed4b748";
     src = fetchFromGitHub {
       owner = "Ape";
       repo = "open-with-cmd.yazi";
-      rev = "eba191d9915cdca48333740290bb604400392ef6";
+      rev = "56705e2d378f8ab6c898981d90bddeb65ed4b748";
       fetchSubmodules = false;
-      sha256 = "sha256-5Etw2bKTfhWHBXkIR6VZsbEbCN079QfIGLnQEYiR7Lw=";
+      sha256 = "sha256-VClpoa3T4uVrJzdGlWHpCnaWLY1Kdk5xIIDksibScpM=";
     };
-    date = "2026-05-08";
+    date = "2026-09-05";
   };
   "searchjump.yazi" = {
     pname = "searchjump.yazi";
@@ -152,15 +152,15 @@
   };
   "what-size.yazi" = {
     pname = "what-size.yazi";
-    version = "179ebf69c9c3ade40cacc0f25e9557a43427c6ca";
+    version = "1cb456f8c428a393a65708b45b8c56404d52f326";
     src = fetchFromGitHub {
       owner = "pirafrank";
       repo = "what-size.yazi";
-      rev = "179ebf69c9c3ade40cacc0f25e9557a43427c6ca";
+      rev = "1cb456f8c428a393a65708b45b8c56404d52f326";
       fetchSubmodules = false;
-      sha256 = "sha256-7q/45TopqbojNRvYDmP9+hgSGPmiyLHBcV051qpOB2Y=";
+      sha256 = "sha256-lhanC44L4haM7cgqCOhfxk0Rpi/FueBgIdXDiXuzevc=";
     };
-    date = "2026-01-05";
+    date = "2026-09-02";
   };
   "wl-clipboard.yazi" = {
     pname = "wl-clipboard.yazi";

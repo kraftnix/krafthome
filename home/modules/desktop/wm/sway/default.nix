@@ -59,7 +59,7 @@ in
       default = with pkgs; [
         swayidle # autolock
         wdisplays # display management
-        wl-clipboard # clipboard mgmt
+        wl-clipboard-rs # clipboard mgmt
 
         # screenshots/recording
         sway-contrib.grimshot # screenshots

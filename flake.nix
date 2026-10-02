@@ -14,8 +14,11 @@
   ## Mine
   inputs = {
     kraftnvim.url = "github:kraftnix/kraftnvim";
-    kraftnvim.inputs.nixpkgs.follows = "nixpkgs";
-    kraftnvim.inputs.wrappers.follows = "wrappers";
+    kraftnvim.inputs = {
+      nixpkgs.follows = "nixpkgs";
+      wrappers.follows = "wrappers";
+      flake-compat.follows = "provision/flake-compat";
+    };
 
     provision.url = "github:kraftnix/provision-nix";
     provision.inputs = {
@@ -31,12 +34,20 @@
     elewrap.inputs.nixpkgs.follows = "nixpkgs";
 
     nur.url = "github:nix-community/NUR";
+    nur.inputs = {
+      nixpkgs.follows = "nixpkgs";
+      flake-parts.follows = "provision/flake-parts";
+    };
 
     wrappers.url = "github:BirdeeHub/nix-wrapper-modules";
     wrappers.inputs.nixpkgs.follows = "nixpkgs";
 
     stylix.url = "github:nix-community/stylix";
-    stylix.inputs.nixpkgs.follows = "nixpkgs";
+    stylix.inputs = {
+      nixpkgs.follows = "nixpkgs";
+      systems.follows = "provision/systems";
+      nur.follows = "nur";
+    };
   };
 
   outputs =
