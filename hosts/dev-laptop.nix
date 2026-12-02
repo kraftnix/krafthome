@@ -25,6 +25,7 @@
     { hmProfiles, ... }:
     {
       imports = [ hmProfiles.neovim ];
+      khome.desktop.rofi.enable = true;
       khome.misc.keepass.firejail = {
         enable = true;
         # args.enableNotifications = true;

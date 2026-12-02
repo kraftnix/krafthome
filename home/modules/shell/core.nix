@@ -116,6 +116,7 @@ in
         nix-search-cli # cli tool that search nixos.org, can search for packages
         nix-template # Make creating nix expressions easy
         nix-top # Tracks what nix is building
+        nix-update # Updater for nix packages
         nurl # generate fetchers from url
         nix-tree # Interactively browse a Nix store paths dependencies
         nvd # Nix/NixOS package version diff tool

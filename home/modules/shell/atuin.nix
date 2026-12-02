@@ -41,6 +41,8 @@ in
         update_check = false;
         show_preview = true;
         sync.records = true; # sync v2
+        search.shells = mkDefault "auto";
+        logs.dir = "~/.local/share/atuin/logs";
       };
     };
 

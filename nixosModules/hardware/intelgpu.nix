@@ -23,7 +23,7 @@ in
     services.xserver.videoDrivers = [ "intel" ];
     environment.systemPackages = with pkgs; [
       libva-utils
-      nvtopPackages.intel
+      nvtop
     ];
     hardware = {
       # You nearly always need this when using a GPU, even with `amdgpu` and `i915`

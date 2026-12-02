@@ -44,7 +44,7 @@ in
         lact
         radeontop
         radeon-profile
-        nvtopPackages.amd
+        nvtop
       ];
     hardware = {
       # You nearly always need this when using a GPU, even with `amdgpu` and `i915`

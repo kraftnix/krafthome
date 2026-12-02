@@ -78,8 +78,16 @@ let
   cfg = config.khome.desktop.rofi;
 in
 {
+  imports = [
+    (lib.mkAliasOptionModule [ "khome" "desktop" "rofi" "settings" ] [ "programs" "rofi" "settings" ])
+  ];
+
   options.khome.desktop.rofi = {
     enable = mkEnableOption "enable mako integration";
+    terminal = mkOption {
+      description = "terminal to ue for running commands";
+      type = types.package;
+    };
     theme = mkOption {
       type =
         with types;
@@ -91,11 +99,6 @@ in
       default = null;
       description = "optional theme to pass in as override, sets `programs.rofi.theme`";
       example = lib.literalExpression "./mytheme.rasi";
-    };
-    terminal = mkOption {
-      type = types.str;
-      description = "full binary path to terminal";
-      default = "${pkgs.alacritty}/bin/alacritty";
     };
     plugins = mkOption {
       type = types.listOf types.package;
@@ -113,11 +116,6 @@ in
       description = "overrides passed to custom mkTheme function";
       type = types.raw;
     };
-    extraConfig = mkOption {
-      default = { };
-      type = types.raw;
-      description = "extra configuration to add to `services.mako`";
-    };
   };
 
   config = mkIf cfg.enable {
@@ -125,29 +123,35 @@ in
     # home.file.".local/share/rofi/themes/tokyonight_big1.rasi".source = ./tokyonight_big1.rasi;
     # home.file.".local/share/rofi/themes/tokyonight_big2.rasi".source = ./tokyonight_big2.rasi;
     stylix.targets.rofi.enable = true;
+    khome.desktop.rofi.terminal = mkDefault (
+      if config.khome.programs.wezterm.enable then
+        config.khome.programs.wezterm.package
+      else if config.khome.desktop.alacritty.enable then
+        pkgs.alacritty
+      else
+        pkgs.foot
+    );
     programs.rofi = {
       enable = true;
-      inherit (cfg) plugins terminal;
+      inherit (cfg) plugins;
       theme = mkDefault cfg.theme;
-      extraConfig = mkMerge [
-        {
-          modi = "drun,calc,emoji,rbw,systemd,rofi-pulse,filebrowser";
-          kb-accept-entry = "Return";
-          kb-mode-next = "Tab,Control+l";
-          kb-mode-previous = "ISO_Left_Tab,Control+h";
-          # i have no idea what this fucking does but of course it suddenly breaks my old config in new rofi...
-          kb-mode-complete = "";
-          kb-row-up = "Up,Control+k";
-          kb-row-down = "Down,Control+j";
-          kb-row-tab = "";
-          kb-remove-char-back = "BackSpace"; # unset, conflicting
-          kb-remove-to-eol = ""; # unset, conflicting
-          # upstream changed stuff again
-          kb-element-next = "";
-          kb-element-prev = "";
-        }
-        cfg.extraConfig
-      ];
+      settings = lib.mapAttrs (_: mkDefault) {
+        modi = "drun,calc,emoji,rbw,systemd,rofi-pulse,filebrowser";
+        kb-accept-entry = "Return";
+        kb-mode-next = "Tab,Control+l";
+        kb-mode-previous = "ISO_Left_Tab,Control+h";
+        # i have no idea what this fucking does but of course it suddenly breaks my old config in new rofi...
+        kb-mode-complete = "";
+        kb-row-up = "Up,Control+k";
+        kb-row-down = "Down,Control+j";
+        kb-row-tab = "";
+        kb-remove-char-back = "BackSpace"; # unset, conflicting
+        kb-remove-to-eol = ""; # unset, conflicting
+        # upstream changed stuff again
+        kb-element-next = "";
+        kb-element-prev = "";
+        terminal = lib.getExe cfg.terminal;
+      };
       # theme = "tokyonight_big2";
       # theme = "tokyonight_big2";
       # theme = mkTheme cfg.themeOverrides;
