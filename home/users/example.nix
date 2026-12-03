@@ -41,7 +41,7 @@
       pkgs.nushellPlugins.explore
       pkgs.nushellPlugins.dbus
       pkgs.nushellPlugins.port_list
-      pkgs.nushellPlugins.prometheus # 0.97 not supported yet
+      # pkgs.nushellPlugins.prometheus # 0.97 not supported yet
       # pkgs.nushellPlugins.dialog
       pkgs.nushellPlugins.skim
     ];
