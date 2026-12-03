@@ -135,7 +135,7 @@ in
 
     # maintain old ssh default config behaviour
     programs.ssh.enableDefaultConfig = mkDefault false;
-    programs.ssh.matchBlocks."*" = mkDefault {
+    programs.ssh.settings."*" = lib.mapAttrs (_: lib.mkOptionDefault) {
       forwardAgent = false;
       addKeysToAgent = "no";
       compression = false;
