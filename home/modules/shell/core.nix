@@ -121,6 +121,8 @@ in
         nix-tree # Interactively browse a Nix store paths dependencies
         nvd # Nix/NixOS package version diff tool
         nix-output-monitor # nom, pretty build printing
+        rom # pretty build printing (replacement for nom)
+        dix # Nix/NixOS package version diff tool
         args.self.packages.${pkgs.stdenv.hostPlatform.system}.nix-find
       ]);
     programs.direnv = mkIf cfg.direnv.enable {
