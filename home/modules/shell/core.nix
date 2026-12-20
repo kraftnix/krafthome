@@ -108,6 +108,7 @@ in
         nix-diff # Explain why two Nix derivations differ
         nix-du # A tool to determine which gc-roots take space in your nix store
         nix-init # Command line tool to generate Nix packages from URLs
+        nixpkgs-review # A command line tool for running checks on nixpkgs PRs
         nix-index # A files database for nixpkgs # incompatible with nix-index-database
         nix-info # basic info on your current nix install
         nix-fast-build # build things fast
