@@ -119,6 +119,7 @@ in
         nix-update # Updater for nix packages
         nurl # generate fetchers from url
         nix-tree # Interactively browse a Nix store paths dependencies
+        flake-edit # cli to manage flakes
         nvd # Nix/NixOS package version diff tool
         nix-output-monitor # nom, pretty build printing
         rom # pretty build printing (replacement for nom)
